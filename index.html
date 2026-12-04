@@ -248,6 +248,43 @@ footer{border-top:1px solid var(--line);padding:56px 0 70px}
   .rv,.ph,.ans li,.srcs,.verdict{opacity:1!important;transform:none!important}
   .step{opacity:1}.swap u{display:none}.chunks i{opacity:1}
 }
+
+/* ---------- meet the developer ---------- */
+.devbtn{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13.5px;color:var(--ink);background:rgba(18,28,49,.8);border:1px solid var(--line2);border-radius:999px;padding:6px 13px 6px 10px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.devbtn:hover{border-color:#5b74a8;background:#16213a}
+.devbtn:active{transform:scale(.97)}
+.devbtn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.devbtn:focus-visible,.devclose:focus-visible,.devlink:focus-visible{outline:2px solid #7aa8ff;outline-offset:2px}
+@media(max-width:760px){.devbtn .lbl{display:none}.devbtn{padding:7px}}
+nav .brand{white-space:nowrap;min-width:0}
+@media(max-width:520px){nav .links a.keep{display:none}nav .brand{font-size:14px}}
+dialog.dev{width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;padding:0;border:1px solid var(--line2);border-radius:20px;background:linear-gradient(180deg,#111a2e,#0b1222);color:var(--ink);box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03) inset}
+dialog.dev::backdrop{background:rgba(3,6,12,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+dialog.dev[open]{animation:devIn .26s cubic-bezier(.2,.8,.2,1)}
+dialog.dev[open]::backdrop{animation:fadeIn .26s ease}
+dialog.dev.closing{animation:devOut .16s ease-in forwards}
+dialog.dev.closing::backdrop{animation:fadeOut .16s ease-in forwards}
+@keyframes devIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes devOut{to{opacity:0;transform:translateY(6px) scale(.98)}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes fadeOut{to{opacity:0}}
+.devin{padding:28px 28px 26px;position:relative}
+.devin h2{font-size:22px;margin:0 0 16px;letter-spacing:-.015em}
+.devname{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+.devbio{color:var(--muted);font-size:15px;margin:0 0 22px;line-height:1.55}
+.devclose{position:absolute;top:20px;right:20px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:#0d1527;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
+.devclose:hover{background:#16213a;border-color:#5b74a8}
+.devclose svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.devlink{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(14,22,39,.7);text-decoration:none;margin-top:10px;transition:border-color .2s,background .2s,transform .2s}
+.devlink:hover{border-color:var(--c);background:#121c31;transform:translateY(-2px)}
+.devlink .ic{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#16213a;color:var(--c)}
+.devlink .ic svg{width:20px;height:20px}
+.devlink .tx{flex:1;min-width:0}
+.devlink .tx b{display:block;font-size:15.5px}
+.devlink .tx span{display:block;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.devlink .ext{width:18px;height:18px;color:var(--muted);stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:color .2s,transform .2s}
+.devlink:hover .ext{color:var(--ink);transform:translate(2px,-2px)}
+@media(prefers-reduced-motion:reduce){dialog.dev[open],dialog.dev.closing,dialog.dev[open]::backdrop{animation:none}}
 </style>
 </head>
 <body>
@@ -256,6 +293,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 70px}
   <div class="links">
     <a href="#data">Data</a><a href="#build">How it was built</a><a href="#flow">Data flow</a><a href="#results">Results</a><a href="#skills">Skills</a>
     <a class="keep" href="https://github.com/AishvaryaRamesh08/hybrid-rag" target="_blank" rel="noopener">GitHub ↗</a>
+    <button class="devbtn keep" type="button" data-open-dev aria-haspopup="dialog" aria-label="Meet the developer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg><span class="lbl">Meet the developer</span></button>
   </div>
 </div></nav>
 <div class="progress" id="progress"></div>
@@ -617,10 +655,31 @@ footer{border-top:1px solid var(--line);padding:56px 0 70px}
     </div>
     <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap">
       <a class="btn primary" href="https://github.com/AishvaryaRamesh08/hybrid-rag" target="_blank" rel="noopener">View the code on GitHub ↗</a>
-      <a class="btn" href="https://github.com/AishvaryaRamesh08" target="_blank" rel="noopener">More projects ↗</a>
+      <button class="btn" type="button" data-open-dev aria-haspopup="dialog" style="font:inherit;font-weight:600;font-size:15px;color:var(--ink);cursor:pointer">Meet the developer</button>
     </div>
   </div>
 </footer>
+
+<dialog class="dev" id="dev" aria-labelledby="dev-title">
+  <div class="devin">
+    <button class="devclose" type="button" data-close-dev aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="dev-title">Meet the developer</h2>
+    <p class="devname grad">Aishvarya Ramesh</p>
+    <p class="devbio">MS MIS at Texas A&amp;M. Previously Senior Software Engineer, Data Engineering at Wells Fargo.</p>
+    <a class="devlink" style="--c:var(--sql)" href="https://aishvaryaramesh08.github.io" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span>
+      <span class="tx"><b>Portfolio</b><span>aishvaryaramesh08.github.io</span></span><svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>
+    </a>
+    <a class="devlink" style="--c:#4fa3ff" href="https://www.linkedin.com/in/aishvarya-ramesh" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11.02 5 2.5 2.5 0 01-.02-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2 3.77-2 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.8-1.7-2.8-1.71 0-1.97 1.33-1.97 2.7V21h-4z"/></svg></span>
+      <span class="tx"><b>LinkedIn</b><span>linkedin.com/in/aishvarya-ramesh</span></span><svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>
+    </a>
+    <a class="devlink" style="--c:var(--vec)" href="https://github.com/AishvaryaRamesh08/hybrid-rag" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.4 9.4 0 015 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9v2.82c0 .27.18.59.69.49A10.26 10.26 0 0022 12.25C22 6.58 17.52 2 12 2z"/></svg></span>
+      <span class="tx"><b>GitHub</b><span>This project's code</span></span><svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>
+    </a>
+  </div>
+</dialog>
 
 <script>
 (function(){
@@ -711,6 +770,19 @@ footer{border-top:1px solid var(--line);padding:56px 0 70px}
     if (vis && !running) { running = true; runFlow(0); }
     if (!vis && running) { running = false; clearTimeout(timer); }
   }, {threshold:.35}).observe(qflow);
+
+  // meet the developer dialog
+  var dev = document.getElementById('dev');
+  function closeDev(){
+    if (!dev.open) return;
+    if (reduce) { dev.close(); return; }
+    dev.classList.add('closing');
+    setTimeout(function(){ dev.classList.remove('closing'); dev.close(); }, 160);
+  }
+  $('[data-open-dev]').forEach(function(b){ b.addEventListener('click', function(){ dev.showModal(); }); });
+  $('[data-close-dev]').forEach(function(b){ b.addEventListener('click', closeDev); });
+  dev.addEventListener('cancel', function(e){ e.preventDefault(); closeDev(); });
+  dev.addEventListener('click', function(e){ if (e.target === dev) closeDev(); });   // click on the backdrop
 })();
 </script>
 </body>
