@@ -1,0 +1,12 @@
+# /etc/systemd/system/graph-sync.timer - every 10 minutes, offset 5 minutes from the Milestone 6
+# pipeline timer (which starts 2 minutes after boot), so the graph picks up what the pipeline merged.
+[Unit]
+Description=Run the supply chain graph sync every 10 minutes
+
+[Timer]
+OnBootSec=7min
+OnUnitActiveSec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

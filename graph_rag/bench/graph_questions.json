@@ -1,0 +1,17 @@
+{
+  "about": "Supply chain questions for comparing Milestone 6 with graph RAG. C1-C6 are the Milestone 6 benchmark's supply chain questions; G1-G6 need multi-hop traversal. 'facts' must all appear in a correct answer (case-insensitive).",
+  "questions": [
+    {"id": "C1", "question": "Which suppliers provide lithium cells for our commercial energy storage units?", "facts": ["Voltaic Core", "SinoPower", "Aura Energy"]},
+    {"id": "C2", "question": "Which supplier makes the NMC cells used in the PowerStation G-3500?", "facts": ["Aura Energy"]},
+    {"id": "C3", "question": "Which supplier is a critical sole-source risk for the inverter gate drive PCB, and what is the mitigation?", "facts": ["Semicon Dynamics", "ECO-2025-004"]},
+    {"id": "C4", "question": "What did the supplier quality audit of SinoPower Cell Foundry find?", "facts": ["82/100"]},
+    {"id": "C5", "question": "Which suppliers in our parts catalog supply lithium cell modules?", "facts": []},
+    {"id": "C6", "question": "Who is the Tier-2 cell manufacturer for the Prismacell 280Ah cell, and what secondary supplier is being qualified?", "facts": ["SinoPower", "EVE Energy"]},
+    {"id": "G1", "question": "If Katanga Cobalt & Mineral Refining stopped supplying, which components and products would be affected?", "facts": ["CEL-NMC-065", "G-3500"]},
+    {"id": "G2", "question": "Trace the full supply chain of the Megapack X-7000 from raw materials to the finished module.", "facts": ["SinoPower", "Voltaic Core", "Lithium Resources Global", "Apex Extrusions"]},
+    {"id": "G3", "question": "Which components are single-source risks, and which of them have no second source?", "facts": ["PCB-DRV-3500", "CEL-NMC-065"]},
+    {"id": "G4", "question": "Which tier-3 suppliers feed into the PowerStation G-3500 and through which tier-2 and tier-1 suppliers?", "facts": ["Katanga", "Apex Cell Tech", "Aura Energy"]},
+    {"id": "G5", "question": "Apex Cell Tech was quarantined. Which products are affected and is there a second source for its cells?", "facts": ["G-3500", "NorthVolt"]},
+    {"id": "G6", "question": "Which supplier's plant was audited, what was the score, and which component does it make?", "facts": ["SinoPower", "82", "CEL-LFP-280"]}
+  ]
+}

@@ -1,0 +1,2 @@
+# graph_rag needs only the Neo4j Python driver on top of Milestone 6's requirements
+neo4j>=5.20
